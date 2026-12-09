@@ -29,6 +29,7 @@ import { Service } from 'typedi'
 import crypto from 'crypto'
 import fs from 'fs'
 import type { BerlinGroupConfig, BerlinGroupHeaders } from '../types/berlin-group.js'
+import { signedHeaderNames, signingString } from '../utils/berlinGroupSigning.js'
 
 /**
  * BerlinGroupSignatureService generates RSA-SHA256 digital signatures,
@@ -136,28 +137,16 @@ export class BerlinGroupSignatureService {
     const digestValue = crypto.createHash('sha256').update(effectiveBody).digest('base64')
     const digestHeader = `SHA-256=${digestValue}`
 
-    // Create the string to sign per PSD2 spec
-    const dataToSign = `digest: ${digestHeader}\ndate: ${dateHeader}\nx-request-id: ${xRequestId}`
-
-    // Sign with RSA-SHA256
-    const sign = crypto.createSign('RSA-SHA256')
-    sign.update(dataToSign)
-    sign.end()
-    const signature = sign.sign(this.privateKey, 'base64')
-
-    // Build Signature header
-    const signatureHeader = `keyId="${this.config.keyId}", algorithm="rsa-sha256", headers="digest date x-request-id", signature="${signature}"`
-
     // Base64-encode the certificate
     const certificateBase64 = Buffer.from(this.certificate).toString('base64')
 
-    // Build headers object
+    // Build headers object. The Signature is added below, once every header it may cover is set.
     const headers: BerlinGroupHeaders = {
       'Content-Type': 'application/json',
       Date: dateHeader,
       'X-Request-ID': xRequestId,
       Digest: digestHeader,
-      Signature: signatureHeader,
+      Signature: '',
       'TPP-Signature-Certificate': certificateBase64,
       'PSU-Device-ID': this.config.psuDeviceId,
       'PSU-Device-Name': this.config.psuDeviceName,
@@ -176,6 +165,15 @@ export class BerlinGroupSignatureService {
     if (consentId) {
       headers['Consent-ID'] = consentId
     }
+
+    // Sign with RSA-SHA256. Which headers are signed is set by NextGenPSD2 IG 1.3.12, section 12.2:
+    // see server/utils/berlinGroupSigning.ts.
+    const signedNames = signedHeaderNames({ ...headers })
+    const sign = crypto.createSign('RSA-SHA256')
+    sign.update(signingString({ ...headers }, signedNames))
+    sign.end()
+    const signature = sign.sign(this.privateKey, 'base64')
+    headers.Signature = `keyId="${this.config.keyId}", algorithm="rsa-sha256", headers="${signedNames.join(' ')}", signature="${signature}"`
 
     console.log(`BerlinGroupSignatureService: Generated headers for ${method} request`)
     console.log(`  X-Request-ID: ${xRequestId}`)
