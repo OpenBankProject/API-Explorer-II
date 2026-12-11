@@ -282,7 +282,8 @@ router.get('/oauth2/callback', async (req: Request, res: Response) => {
       oauth2: {
         accessToken: obpAccessToken,
         tokenType: 'Bearer'
-      }
+      },
+      provider
     }
 
     console.log(
