@@ -51,6 +51,7 @@ export class OAuth2ClientWithConfig extends OAuth2Client {
   public wellKnownUri?: string
   private _clientSecret: string
   private _redirectUri: string
+  private clientCredentials?: { accessToken: string; expiresAt: number }
 
   constructor(clientId: string, clientSecret: string, redirectUri: string, provider: string) {
     super(clientId, clientSecret, redirectUri)
@@ -333,6 +334,62 @@ export class OAuth2ClientWithConfig extends OAuth2Client {
       console.error(`OAuth2ClientWithConfig: Token refresh error for ${this.provider}:`, error)
       throw error
     }
+  }
+
+  /**
+   * Whether this client can ask for a token of its own: only a confidential client, one with a
+   * secret, can use the client-credentials grant.
+   */
+  canUseClientCredentials(): boolean {
+    return !!this._clientSecret
+  }
+
+  /**
+   * Get an access token for API Explorer II itself, not for a user, with the client-credentials
+   * grant. Berlin Group calls send it, so OBP-API identifies the TPP from the token. The token is
+   * kept and reused until 30 seconds before it expires.
+   *
+   * @returns The access token
+   * @throws {Error} If the client has no secret or the provider refuses the grant
+   */
+  async getClientCredentialsToken(): Promise<string> {
+    if (!this.canUseClientCredentials()) {
+      throw new Error(
+        `${this.provider} client has no client secret, so it cannot use client credentials`
+      )
+    }
+    const now = Date.now()
+    if (this.clientCredentials && now < this.clientCredentials.expiresAt) {
+      return this.clientCredentials.accessToken
+    }
+
+    const authHeader = Buffer.from(`${this.clientId}:${this._clientSecret}`).toString('base64')
+    const response = await fetch(this.getTokenEndpoint(), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        Accept: 'application/json',
+        Authorization: `Basic ${authHeader}`
+      },
+      body: new URLSearchParams({ grant_type: 'client_credentials' }).toString()
+    })
+    if (!response.ok) {
+      const errorData = await response.text()
+      throw new Error(
+        `Client credentials grant failed for ${this.provider}: ${response.status} ${response.statusText} - ${errorData}`
+      )
+    }
+
+    const data = await response.json()
+    if (!data.access_token) {
+      throw new Error(`Client credentials grant for ${this.provider} returned no access_token`)
+    }
+    const lifetimeSeconds = Number(data.expires_in) > 0 ? Number(data.expires_in) : 60
+    this.clientCredentials = {
+      accessToken: data.access_token,
+      expiresAt: now + Math.max(lifetimeSeconds - 30, 0) * 1000
+    }
+    return data.access_token
   }
 
   /**
