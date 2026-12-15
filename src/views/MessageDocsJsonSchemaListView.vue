@@ -34,7 +34,7 @@ const router = useRouter()
 const groupedMessageDocsJsonSchema = ref(inject(obpGroupedMessageDocsJsonSchemaKey) || {})
 
 const connectorList = computed(() => {
-  return Object.keys(groupedMessageDocsJsonSchema.value || {}).sort()
+  return Object.keys(groupedMessageDocsJsonSchema.value || {}).sort((a, b) => a.localeCompare(b))
 })
 
 function navigateToConnector(connectorId: string) {

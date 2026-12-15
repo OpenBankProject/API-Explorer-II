@@ -40,11 +40,11 @@ const introHtml = computed(() =>
 )
 
 const connectorList = computed(() => {
-  return Object.keys(groupedMessageDocs.value || {}).sort()
+  return Object.keys(groupedMessageDocs.value || {}).sort((a, b) => a.localeCompare(b))
 })
 
 const jsonSchemaConnectorList = computed(() => {
-  return Object.keys(groupedMessageDocsJsonSchema.value || {}).sort()
+  return Object.keys(groupedMessageDocsJsonSchema.value || {}).sort((a, b) => a.localeCompare(b))
 })
 
 // Releasing the mouse after selecting text on a card (to copy it) is not a click, so it does not

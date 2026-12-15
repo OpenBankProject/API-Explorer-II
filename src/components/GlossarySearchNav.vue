@@ -101,7 +101,7 @@ const ignoreClickAfterSelection = (event: MouseEvent) => {
 
 const searchEvent = (event: string) => {
   if (event) {
-    glossaryKeys.value = filterKeys(activeKeys.value, event).sort()
+    glossaryKeys.value = filterKeys(activeKeys.value, event).sort((a, b) => a.localeCompare(b))
   } else {
     glossaryKeys.value = activeKeys.value
   }
@@ -125,7 +125,7 @@ const searchEvent = (event: string) => {
 .glossary-router-link {
   margin-left: 15px;
   font-size: 13px;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   text-decoration: none;
   color: var(--obp-text-strong);
   display: inline-block;

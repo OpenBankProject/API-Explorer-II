@@ -187,7 +187,7 @@ export function getDynamicNamespaces(apiStandardAndVersion: string, docs: any): 
   const bankIds = new Set(
     getVersionResourceDocs(apiStandardAndVersion, docs, { content: 'dynamic' }).map(dynamicDocBankId)
   )
-  const banks = [...bankIds].filter((bankId) => bankId !== SYSTEM_NAMESPACE).sort()
+  const banks = [...bankIds].filter((bankId) => bankId !== SYSTEM_NAMESPACE).sort((a, b) => a.localeCompare(b))
   return bankIds.has(SYSTEM_NAMESPACE) ? [SYSTEM_NAMESPACE, ...banks] : banks
 }
 
