@@ -31,6 +31,7 @@ import { Container } from 'typedi'
 import { OAuth2ProviderManager } from '../services/OAuth2ProviderManager.js'
 import { PKCEUtils } from '../utils/pkce.js'
 import { safeRedirectPath } from '../utils/safeRedirect.js'
+import { forLog } from '../utils/forLog.js'
 import type { UserInfo } from '../types/oauth2.js'
 
 const router = Router()
@@ -75,7 +76,7 @@ router.get('/oauth2/connect', async (req: Request, res: Response) => {
     const session = req.session as any
 
     console.log('OAuth2 Connect: Starting authentication flow')
-    console.log(`  Provider: ${provider || 'NOT SPECIFIED'}`)
+    console.log(`  Provider: ${provider ? forLog(provider) : 'NOT SPECIFIED'}`)
     console.log(`  Redirect: ${redirect}`)
 
     // Provider is required
@@ -99,12 +100,12 @@ router.get('/oauth2/connect', async (req: Request, res: Response) => {
     session.oauth2_code_verifier = codeVerifier
     session.oauth2_state = state
 
-    console.log(`OAuth2 Connect: Using provider - ${provider}`)
+    console.log(`OAuth2 Connect: Using provider - ${forLog(provider)}`)
 
     const client = providerManager.getProvider(provider)
     if (!client) {
       const availableProviders = providerManager.getAvailableProviders()
-      console.error(`OAuth2 Connect: Provider not found: ${provider}`)
+      console.error(`OAuth2 Connect: Provider not found: ${forLog(provider)}`)
       return res.status(400).json({
         error: 'invalid_provider',
         message: `Provider "${provider}" is not available`,
@@ -169,8 +170,8 @@ router.get('/oauth2/callback', async (req: Request, res: Response) => {
 
     // Handle error from provider
     if (error) {
-      console.error(`OAuth2 Callback: Error from provider: ${error}`)
-      console.error(`OAuth2 Callback: Description: ${errorDescription || 'N/A'}`)
+      console.error(`OAuth2 Callback: Error from provider: ${forLog(error)}`)
+      console.error(`OAuth2 Callback: Description: ${errorDescription ? forLog(errorDescription) : 'N/A'}`)
       return res.redirect(`/?oauth2_error=${encodeURIComponent(error)}`)
     }
 

@@ -31,6 +31,7 @@ import { Container } from 'typedi'
 import OBPClientService from '../services/OBPClientService.js'
 import { OAuth2ProviderManager } from '../services/OAuth2ProviderManager.js'
 import { OAuth2ProviderFactory } from '../services/OAuth2ProviderFactory.js'
+import { forLog } from '../utils/forLog.js'
 import { checkOIDCProviders } from '../services/OIDCServiceHealth.js'
 import { createCachedReachability } from '../services/ObpReachability.js'
 import { cachedResult } from '../utils/cachedResult.js'
@@ -386,7 +387,7 @@ router.post('/status/providers/:providerName/retry', async (req: Request, res: R
       })
     }
     if (providerManager.getProviderStatus(providerName)) lastRetryAt.set(providerName, Date.now())
-    console.log(`Status: Retrying provider: ${providerName}`)
+    console.log(`Status: Retrying provider: ${forLog(providerName)}`)
 
     const success = await providerManager.retryProvider(providerName)
 
