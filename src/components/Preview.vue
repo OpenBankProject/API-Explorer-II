@@ -512,7 +512,7 @@ const submitEntitlement = async () => {
         continue
       }
 
-      if (!isUserLogon) {
+      if (!isUserLogon.value) {
         ElNotification({
           duration: elMessageDuration,
           title: 'Not Authenticated',
@@ -585,7 +585,7 @@ const submitEntitlement = async () => {
         continue
       }
 
-      if (!isUserLogon) {
+      if (!isUserLogon.value) {
         ElNotification({
           duration: elMessageDuration,
           title: 'Not Authenticated',
@@ -939,7 +939,7 @@ template {
 main {
   margin: 25px;
   color: #fffff;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 14px;
 }
 span {
@@ -952,7 +952,7 @@ pre {
   background-color: var(--obp-panel-dark-raised);
   font-size: 14px;
   margin: 0;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-weight: normal;
 }
 pre span {
@@ -961,7 +961,7 @@ pre span {
 input[type='text'] {
   color: #ffffff;
   font-size: 14px;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-weight: normal;
   border: none;
   width: 100%;
