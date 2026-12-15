@@ -284,7 +284,11 @@ let instance: any
       console.error('An error occurred:', err)
     }
   })
-})()
+})().catch((error) => {
+  // Without this, a failure while starting would be an unhandled rejection
+  console.error('API Explorer II could not start:', error)
+  process.exit(1)
+})
 
 // Export instance for use in other modules
 export { instance, commitId }

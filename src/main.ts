@@ -273,7 +273,10 @@ import {
     errorDiv.appendChild(closeBtn)
     document.body.appendChild(errorDiv)
   }
-})()
+})().catch((error) => {
+  // Without this, a failure while starting would be an unhandled rejection that nobody sees
+  console.error('API Explorer II could not start:', error)
+})
 
 async function setupData(app: App<Element>, worker: Worker) {
   try {
@@ -355,7 +358,7 @@ async function setupData(app: App<Element>, worker: Worker) {
     app.provide(
       obpApiActiveVersionsKey,
       // Fall back to the cached catalogues only if the endpoint could not be read at all.
-      scannedVersions.length > 0 ? scannedVersions : Object.keys(resourceDocs).sort()
+      scannedVersions.length > 0 ? scannedVersions : Object.keys(resourceDocs).sort((a, b) => a.localeCompare(b))
     )
     app.provide(obpGroupedResourceDocsKey, groupedDocs)
     app.provide(obpGroupedMessageDocsKey, messageDocs)
