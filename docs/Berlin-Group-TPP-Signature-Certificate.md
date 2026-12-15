@@ -166,7 +166,7 @@ Every outgoing Berlin Group request includes these headers, generated fresh per 
 | `Date`                                                 | Timestamp in RFC 7231 format                                        |
 | `X-Request-ID`                                         | Unique UUID per request for traceability                            |
 | `Digest`                                               | SHA-256 hash of the request body                                    |
-| `Signature`                                            | RSA-SHA256 digital signature of the digest, date, and request ID    |
+| `Signature`                                            | RSA-SHA256 signature of Digest, X-Request-ID and, when sent, TPP-Redirect-URI |
 | `TPP-Signature-Certificate`                            | The TPP certificate for the bank to verify the signature            |
 | `PSU-Device-ID` / `PSU-Device-Name` / `PSU-IP-Address` | PSU device identification                                           |
 | `TPP-Redirect-URI` / `TPP-Nok-Redirect-URI`            | Where to redirect the user after authorization (POST requests only) |

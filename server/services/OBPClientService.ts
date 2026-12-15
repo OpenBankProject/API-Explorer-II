@@ -30,6 +30,10 @@ import { DEFAULT_OBP_API_VERSION } from '../../src/shared-constants.js'
 import { BerlinGroupSignatureService } from './BerlinGroupSignatureService.js'
 import type { BerlinGroupSessionData } from '../types/berlin-group.js'
 import { forwardedForHeaders, type CallerAddress } from '../utils/clientIp.js'
+import {
+  berlinGroupBearerToken,
+  type ClientCredentialsSource
+} from '../utils/berlinGroupAuthorization.js'
 
 // Custom error class to preserve HTTP status codes
 class OBPAPIError extends Error {
@@ -53,6 +57,8 @@ interface APIClientConfig {
   version: string
   oauth2?: OAuth2Config
   berlinGroup?: BerlinGroupSessionData
+  // The identity provider the user signed in with, e.g. "obp-oidc" or "keycloak"
+  provider?: string
 }
 
 @Service()
@@ -75,6 +81,7 @@ interface APIClientConfig {
  */
 export default class OBPClientService {
   private clientConfig: APIClientConfig
+  private providerClientLookup?: (provider: string) => ClientCredentialsSource | undefined
 
   constructor() {
     if (!process.env.VITE_OBP_API_HOST) throw new Error('VITE_OBP_API_HOST is not set')
@@ -158,8 +165,19 @@ export default class OBPClientService {
     return await this.discardWithBearer(path, config.oauth2.accessToken, caller)
   }
   /**
+   * Lets Berlin Group calls find the OAuth2 client of the provider a user signed in with, to get
+   * API Explorer II's own client-credentials token from it. app.ts sets this at startup; it is
+   * not imported here because the provider manager imports this service.
+   */
+  setProviderClientLookup(lookup: (provider: string) => ClientCredentialsSource | undefined): void {
+    this.providerClientLookup = lookup
+  }
+
+  /**
    * Make a request to a Berlin Group API path with TPP signature headers.
-   * OAuth2 Bearer token is included when available alongside signature headers.
+   * For a signed-in user it sends API Explorer II's own client-credentials token from the user's
+   * identity provider, or the user's token when that provider cannot give one
+   * (see utils/berlinGroupAuthorization.ts).
    */
   private async requestWithBerlinGroupHeaders(
     path: string,
@@ -172,10 +190,13 @@ export default class OBPClientService {
     const bgService = Container.get(BerlinGroupSignatureService)
     const bgHeaders = bgService.generateHeaders(method, body, consentId, caller?.clientIp)
 
-    // Merge with OAuth2 Bearer token if available
     const headers: Record<string, string> = { ...bgHeaders, ...forwardedForHeaders(caller) }
-    if (clientConfig?.oauth2?.accessToken) {
-      headers['Authorization'] = `Bearer ${clientConfig.oauth2.accessToken}`
+    const providerClient = clientConfig?.provider
+      ? this.providerClientLookup?.(clientConfig.provider)
+      : undefined
+    const bearer = await berlinGroupBearerToken(clientConfig?.oauth2?.accessToken, providerClient)
+    if (bearer) {
+      headers['Authorization'] = `Bearer ${bearer}`
     }
 
     const normalizedPath = path.startsWith('/') ? path : `/${path}`

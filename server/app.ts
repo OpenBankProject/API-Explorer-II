@@ -218,6 +218,12 @@ let instance: any
   }
   console.log(`-----------------------------------------------------------------`)
 
+  // Berlin Group calls get API Explorer II's own client-credentials token from the provider the
+  // user signed in with (see utils/berlinGroupAuthorization.ts).
+  Container.get(OBPClientService).setProviderClientLookup((name) =>
+    providerManager.getProvider(name)
+  )
+
   // Berlin Group TPP Signature Certificate Setup
   console.log('--- Berlin Group TPP Signature Certificate -----------------------')
   const bgService = Container.get(BerlinGroupSignatureService)
