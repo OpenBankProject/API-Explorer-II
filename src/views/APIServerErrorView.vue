@@ -92,7 +92,7 @@ main {
   justify-content: center;
   align-items: center;
   color: var(--obp-text-strong);
-  font-family: 'roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 30px;
 }
 
@@ -126,7 +126,7 @@ main {
 .error-header h2 {
   margin: 0;
   color: var(--obp-text-strong);
-  font-family: 'roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 24px;
 }
 

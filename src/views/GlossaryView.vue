@@ -112,7 +112,7 @@ const safeDescriptions = computed(
 }
 .glossary-content {
   color: var(--obp-text-strong);
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   padding: 0;
 }
 .glossary-content :deep(.el-scrollbar__wrap) {
@@ -163,7 +163,7 @@ div {
   overflow-wrap: break-word;
 }
 .content :deep(strong) {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
 }
 span > a {
   text-decoration: none;
@@ -179,7 +179,7 @@ span:first-child > a {
 /* No hover effects on this page: they get in the way of selecting text to copy. */
 .content :deep(a) {
   text-decoration: underline;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 14px;
   -webkit-user-drag: none;
 }

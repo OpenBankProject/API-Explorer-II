@@ -195,7 +195,7 @@ function showDependentEndpoints(value: any) {
 }
 .message-docs-content {
   color: var(--obp-text-strong);
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   padding: 0;
 }
 .message-docs-content :deep(.el-scrollbar__wrap) {
@@ -221,7 +221,7 @@ section {
 }
 
 pre {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   max-width: 100%;
   overflow-x: auto;
   white-space: pre-wrap;
@@ -240,13 +240,13 @@ div {
 }
 
 .content :deep(strong) {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
 }
 
 /* .content :deep(a) {
   text-decoration: none;
   color: #ffffff;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 14px;
   border-radius: 3px;
   background-color: #52b165;

@@ -75,7 +75,7 @@ const hasContent = computed(() => helpContent.value !== null)
 
 .help-content {
   color: var(--obp-text-strong);
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   padding: 0;
 }
 
@@ -120,7 +120,7 @@ const hasContent = computed(() => helpContent.value !== null)
 .content :deep(h4),
 .content :deep(h5),
 .content :deep(h6) {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-weight: 700;
   margin-top: 24px;
   margin-bottom: 16px;
@@ -206,13 +206,13 @@ const hasContent = computed(() => helpContent.value !== null)
 }
 
 .content :deep(strong) {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-weight: 700;
 }
 
 .content :deep(a) {
   text-decoration: underline;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 14px;
   color: var(--el-color-primary);
   border-radius: 3px;

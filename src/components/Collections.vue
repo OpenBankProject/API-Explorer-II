@@ -72,7 +72,7 @@ const collectionData = [
 <style scoped>
 a {
   font-size: 14px;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   color: #7787a6;
   text-decoration: none;
 }

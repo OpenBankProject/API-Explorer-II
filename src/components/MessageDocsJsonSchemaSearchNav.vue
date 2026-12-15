@@ -133,7 +133,7 @@ const setDocs = () => {
 .api-router-link {
   width: 100%;
   margin-left: 15px;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   text-decoration: none;
   color: var(--obp-text-strong);
   display: inline-block;
@@ -161,7 +161,7 @@ const setDocs = () => {
 .message-docs-router-link {
   margin-left: 15px;
   font-size: 13px;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   text-decoration: none;
   color: var(--obp-text-strong);
   display: inline-block;

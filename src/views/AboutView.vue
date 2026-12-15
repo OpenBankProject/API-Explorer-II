@@ -113,7 +113,7 @@ const clearCacheStorage = () => {
 
 .about-content {
   color: var(--obp-text-strong);
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   padding: 0;
 }
 

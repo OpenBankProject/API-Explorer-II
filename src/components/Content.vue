@@ -400,7 +400,7 @@ onBeforeRouteUpdate(async (to) => {
 main {
   margin: 25px;
   color: var(--obp-text-strong);
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
 }
 
 span {
@@ -532,7 +532,7 @@ div {
 }
 
 .content :deep(strong) {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
 }
 
 .content :deep(p a) {
@@ -540,7 +540,7 @@ div {
   padding: 5px;
   margin: 3px;
   color: var(--obp-text-strong);
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 14px;
   text-decoration: none;
   border-radius: 5px;
@@ -582,7 +582,7 @@ div {
 }
 
 .pager-router-link {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   text-decoration: none;
   color: var(--obp-text-strong);
   /* Long endpoint titles are cut short on one line; the full title shows on hover. */

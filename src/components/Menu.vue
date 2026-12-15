@@ -129,14 +129,14 @@ const handleLocale = (command: string) => {
 <style scoped>
 a {
   font-size: 14px;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   color: #7787a6;
   text-decoration: none;
 }
 
 .host {
   font-size: 14px;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
 }
 
 .menu-left,
@@ -179,7 +179,7 @@ a {
 
 .api-host-label {
   font-size: 14px;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   color: #7787a6;
   margin-right: 10px;
   vertical-align: middle;
