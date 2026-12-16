@@ -184,7 +184,8 @@ const createDeleteFavorite = async (): void => {
     return
   }
   if (!apiCollectionsEndpoint) {
-    createMyAPICollection()
+    // the collection must exist before an endpoint is added to it
+    await createMyAPICollection()
     apiCollectionsEndpoint = []
   }
   if (isFavorite) { // Add the API endpoint to favorite
