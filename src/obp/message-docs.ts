@@ -51,7 +51,7 @@ let connectorsRequest: Promise<string[]> | null = null
 
 // Fetch available connectors dynamically from the API
 export async function getConnectors(): Promise<string[]> {
-  if (connectorsRequest) {
+  if (connectorsRequest) { // NOSONAR — checks whether a request is in flight, not its result
     return connectorsRequest
   }
   connectorsRequest = (async () => {
