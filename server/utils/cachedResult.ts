@@ -10,7 +10,7 @@ export function cachedResult<A extends unknown[], T>(
   let last: { value: T; at: number } | null = null
   return (...args: A) => {
     if (last && now() - last.at < ttlMs) return Promise.resolve(last.value)
-    if (inFlight) return inFlight
+    if (inFlight) return inFlight // NOSONAR — checks a call is under way, to share it
     inFlight = compute(...args)
       .then((value) => {
         last = { value, at: now() }
