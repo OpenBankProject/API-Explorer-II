@@ -62,6 +62,8 @@ const __dirname = dirname(__filename)
 
 const port = Number(process.env.PORT ?? 8085)
 const app: Application = express()
+// Responses do not say that the server runs Express
+app.disable('x-powered-by')
 
 // Commit ID variable (declared here to avoid TDZ issues)
 let commitId = ''
