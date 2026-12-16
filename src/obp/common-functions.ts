@@ -118,6 +118,9 @@ export function clearCacheByName(cacheName: string) {
       } else {
         console.log(`Failed to delete cache ${cacheName}`);
       }
+    }).catch(function(error) {
+      // the browser may refuse cache access, so report it instead of losing it
+      console.error(`Could not delete cache ${cacheName}`, error);
     });
     caches.keys().then(function(keys) {
       if (keys.length === 0) {
@@ -127,6 +130,8 @@ export function clearCacheByName(cacheName: string) {
           oElem.className = 'host text-is-red'
         }
       }
+    }).catch(function(error) {
+      console.error('Could not list the caches', error);
     });
   }
   
