@@ -85,13 +85,10 @@ const copyToClipboard = async () => {
   }
 }
 
-onMounted(() => {
-  highlight()
-})
+// Vue waits on the returned promise and reports any error from highlighting
+onMounted(highlight)
 
-onUpdated(() => {
-  highlight()
-})
+onUpdated(highlight)
 
 const formattedCode = typeof props.code === 'string' 
   ? props.code 
