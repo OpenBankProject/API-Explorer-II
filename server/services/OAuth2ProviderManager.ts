@@ -221,6 +221,8 @@ export class OAuth2ProviderManager {
     }
 
     this.initialized = successCount > 0
+    // watch providers from the first time one works, even on a later retry
+    if (this.initialized) this.startHealthCheck()
 
     console.log(
       `OAuth2ProviderManager: Initialized ${successCount}/${configuredCount} configured provider(s)` +
@@ -563,6 +565,7 @@ export class OAuth2ProviderManager {
           lastChecked: new Date()
         })
         console.log(`OAuth2ProviderManager: OK ${providerName} retry successful`)
+        this.startHealthCheck()
         return true
       } else {
         console.error(`OAuth2ProviderManager: ERROR ${providerName} retry failed`)

@@ -350,7 +350,7 @@ const searchEvent = (value) => {
   width: 100%;
   -webkit-user-drag: none;
   margin-left: 15px;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   text-decoration: none;
   color: var(--obp-text-strong);
   display: inline-block;

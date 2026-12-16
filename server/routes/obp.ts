@@ -31,6 +31,7 @@ import { Container } from 'typedi'
 import OBPClientService from '../services/OBPClientService.js'
 import { publicDocsCache } from '../services/PublicDocs.js'
 import { callerAddressOf } from '../utils/clientIp.js'
+import { forLog } from '../utils/forLog.js'
 
 const router = Router()
 
@@ -124,13 +125,13 @@ router.post('/create', async (req: Request, res: Response) => {
 
     // Debug logging to diagnose authentication issues
     console.log('OBP.create - Debug Info:')
-    console.log('  Path:', path)
+    console.log('  Path:', forLog(path))
     console.log('  Session exists:', !!session)
     console.log('  clientConfig exists:', !!oauthConfig)
     console.log('  oauth2 exists:', oauthConfig?.oauth2 ? 'YES' : 'NO')
     console.log('  accessToken exists:', oauthConfig?.oauth2?.accessToken ? 'YES' : 'NO')
     console.log('  oauth2_user exists:', session?.oauth2_user ? 'YES' : 'NO')
-    console.log('  berlinGroup consentId:', bgConsentId || 'N/A')
+    console.log('  berlinGroup consent reference id given:', bgConsentId ? 'YES' : 'NO')
 
     const result = await obpClientService.create(path, data, oauthConfig, callerAddressOf(req))
     res.json(result)

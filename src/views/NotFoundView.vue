@@ -39,7 +39,7 @@ main {
   justify-content: center;
   align-items: center;
   color: var(--obp-text-strong);
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 30px;
 }
 </style>

@@ -62,6 +62,8 @@ const __dirname = dirname(__filename)
 
 const port = Number(process.env.PORT ?? 8085)
 const app: Application = express()
+// Responses do not say that the server runs Express
+app.disable('x-powered-by')
 
 // Commit ID variable (declared here to avoid TDZ issues)
 let commitId = ''
@@ -202,8 +204,6 @@ let instance: any
       console.log(`OK Initialized ${availableProviders.length} OAuth2 providers:`)
       availableProviders.forEach((name) => console.log(`  - ${name}`))
 
-      // Start health monitoring
-      providerManager.startHealthCheck(60000) // Check every 60 seconds
       console.log('OK Provider health monitoring started (every 60s)')
     } else {
       console.error('ERROR: No OAuth2 providers initialized from OBP API')
@@ -286,7 +286,11 @@ let instance: any
       console.error('An error occurred:', err)
     }
   })
-})()
+})().catch((error) => {
+  // Without this, a failure while starting would be an unhandled rejection
+  console.error('API Explorer II could not start:', error)
+  process.exit(1)
+})
 
 // Export instance for use in other modules
 export { instance, commitId }

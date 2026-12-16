@@ -186,7 +186,7 @@ const sortedVersions = computed(() => {
 // The publicly discoverable Domain APIs, by menu label, listed after the versions.
 const domainApis = computed(() => domainApiMenuItems(resourceDocs))
 const versionsMenu = computed(() => {
-  const labels = Object.keys(domainApis.value).sort()
+  const labels = Object.keys(domainApis.value).sort((a, b) => a.localeCompare(b))
   return labels.length > 0 ? [...sortedVersions.value, '---', ...labels] : sortedVersions.value
 })
 
@@ -606,7 +606,7 @@ nav {
 }
 
 .login-user {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   padding: 9px;
   color: var(--obp-text-strong);
   font-size: 14px;
@@ -617,7 +617,7 @@ nav {
   padding: 9px;
   margin: 3px;
   color: var(--obp-header-link);
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 14px;
   text-decoration: none;
   border-radius: 8px;
@@ -657,7 +657,7 @@ button.login-button-disabled {
   border: 1px solid #cccccc;
   border-radius: 8px;
   cursor: not-allowed;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 14px;
   opacity: 0.6;
 }

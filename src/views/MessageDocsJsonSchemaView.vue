@@ -233,7 +233,7 @@ function handleRefClick(href: string) {
 /* Main Content Area */
 .message-docs-content {
   color: var(--obp-text-strong);
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   padding: 0;
 }
 
@@ -286,7 +286,7 @@ function handleRefClick(href: string) {
   color: var(--el-text-color-primary);
   margin: 0 0 8px 0;
   font-size: 1.3rem;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-weight: 600;
 }
 
@@ -294,7 +294,7 @@ function handleRefClick(href: string) {
   color: var(--el-text-color-secondary);
   margin: 0;
   font-size: 0.85rem;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
 }
 
 h2 {
@@ -310,7 +310,7 @@ section {
 }
 
 pre {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   max-width: 100%;
   overflow-x: auto;
   white-space: pre-wrap;
@@ -329,7 +329,7 @@ div {
 }
 
 .content :deep(strong) {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
 }
 
 .message-docs-header {
@@ -399,7 +399,7 @@ div {
   word-wrap: break-word;
   overflow-wrap: break-word;
   font-weight: 600;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
 }
 
 .definition-item a {
@@ -411,7 +411,7 @@ div {
   padding: 40px 20px;
   color: var(--el-text-color-secondary);
   font-style: italic;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
 }
 
 /* Highlight animation for scrolled-to definitions */

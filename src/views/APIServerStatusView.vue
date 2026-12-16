@@ -159,7 +159,7 @@ main {
   justify-content: center;
   align-items: center;
   color: var(--obp-text-strong);
-  font-family: 'roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 30px;
 }
 span {

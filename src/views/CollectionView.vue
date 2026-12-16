@@ -82,7 +82,7 @@ const searchEvent = (value: string) => {
     })
   } else {
     groups.value = JSON.parse(JSON.stringify(allDocs.value))
-    sortedKeys.value = Object.keys(groups.value).sort()
+    sortedKeys.value = Object.keys(groups.value).sort((a, b) => a.localeCompare(b))
   }
 }
 
@@ -238,14 +238,14 @@ onMounted(async () => {
   border-bottom: 1px solid var(--el-menu-border-color);
 }
 .collection-title {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 12px;
   color: var(--el-text-color-secondary);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 .collection-id {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 13px;
   color: var(--obp-text-strong);
   font-weight: 500;
@@ -253,7 +253,7 @@ onMounted(async () => {
   word-break: break-all;
 }
 .collection-count {
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 12px;
   color: var(--el-text-color-secondary);
   margin-top: 4px;
@@ -273,7 +273,7 @@ onMounted(async () => {
 .api-router-link {
   width: 100%;
   margin-left: 15px;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   text-decoration: none;
   color: var(--obp-text-strong);
   display: inline-block;
@@ -291,12 +291,12 @@ onMounted(async () => {
   padding: 20px;
   text-align: center;
   color: var(--el-text-color-secondary);
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
 }
 .error-state {
   padding: 20px;
   color: var(--el-color-danger);
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
   font-size: 14px;
 }
 .menu {

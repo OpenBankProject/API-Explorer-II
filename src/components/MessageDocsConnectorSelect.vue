@@ -33,8 +33,8 @@ import { obpGroupedMessageDocsJsonSchemaKey, obpGroupedMessageDocsKey } from '@/
 // Picks the connector whose message docs (or their JSON Schema) the message docs pages show.
 const route = useRoute()
 const router = useRouter()
-const connectors = Object.keys(inject(obpGroupedMessageDocsKey, {}) || {}).sort()
-const jsonSchemaConnectors = Object.keys(inject(obpGroupedMessageDocsJsonSchemaKey, {}) || {}).sort()
+const connectors = Object.keys(inject(obpGroupedMessageDocsKey, {}) || {}).sort((a, b) => a.localeCompare(b))
+const jsonSchemaConnectors = Object.keys(inject(obpGroupedMessageDocsJsonSchemaKey, {}) || {}).sort((a, b) => a.localeCompare(b))
 
 const routeNames = { docs: 'message-docs', jsonSchema: 'message-docs-json-schema' } as const
 type Kind = keyof typeof routeNames
