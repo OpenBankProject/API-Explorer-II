@@ -59,39 +59,40 @@ const clearCacheStorage = () => {
         <div class="about-body">
           <h1 class="about-title">About API Explorer II</h1>
           <table class="about-table">
+            <!-- each row's label is its header, so screen readers name the value -->
             <tbody>
               <tr>
-                <td class="label">App Version</td>
+                <th scope="row" class="label">App Version</th>
                 <td>{{ APP_VERSION }}</td>
               </tr>
               <tr>
-                <td class="label">Commit ID</td>
+                <th scope="row" class="label">Commit ID</th>
                 <td>{{ commitId || '-' }}</td>
               </tr>
               <tr>
-                <td class="label">API Host</td>
+                <th scope="row" class="label">API Host</th>
                 <td>
                   <a :href="OBP_API_HOST">{{ OBP_API_HOST }}</a>
                 </td>
               </tr>
               <tr>
-                <td class="label">Status</td>
+                <th scope="row" class="label">Status</th>
                 <td>
                   <RouterLink to="/status">Status</RouterLink>
                 </td>
               </tr>
               <tr>
-                <td class="label">GitHub</td>
+                <th scope="row" class="label">GitHub</th>
                 <td>
                   <a href="https://github.com/OpenBankProject/API-Explorer-II" target="_blank" rel="noopener">OpenBankProject/API-Explorer-II</a>
                 </td>
               </tr>
               <tr>
-                <td class="label">Copyright</td>
+                <th scope="row" class="label">Copyright</th>
                 <td>&copy; TESOBE 2010-2026</td>
               </tr>
               <tr>
-                <td class="label">Cache</td>
+                <th scope="row" class="label">Cache</th>
                 <td>
                   <button class="clear-cache-button" @click="clearCacheStorage" :disabled="cacheCleared">
                     {{ cacheCleared ? 'Cache cleared' : 'Clear cache' }}
@@ -137,13 +138,16 @@ const clearCacheStorage = () => {
   border-collapse: collapse;
 }
 
-.about-table td {
+.about-table td,
+.about-table th {
   padding: 12px 16px;
   font-size: 14px;
   border-bottom: 1px solid var(--el-border-color-lighter);
 }
 
+/* row headers look like the plain labels they replace */
 .about-table .label {
+  text-align: left;
   font-weight: 700;
   width: 140px;
   color: var(--el-text-color-regular);
