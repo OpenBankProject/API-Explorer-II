@@ -63,7 +63,8 @@ const collectionData = [
     background-color="#151d30"
     text-color="#fff"
     active-text-color="#52b165">
-        <el-menu-item v-for="(item, index) in collectionData" :index="index">
+        <!-- each collection's url is its key, so Vue tracks every item apart -->
+        <el-menu-item v-for="(item, index) in collectionData" :key="item.url" :index="index">
             <RouterLink :to="item.url">{{ item.text }}</RouterLink>
         </el-menu-item>
     </el-menu>
