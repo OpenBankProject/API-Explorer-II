@@ -431,8 +431,9 @@ const openDocs = () => {
   window.open('https://github.com/OpenBankProject/OBP-API/wiki/OAuth2', '_blank')
 }
 
-onMounted(() => {
-  fetchStatus()
+// wait for the load, so that Vue hears of any error it does not handle itself
+onMounted(async () => {
+  await fetchStatus()
 })
 </script>
 
