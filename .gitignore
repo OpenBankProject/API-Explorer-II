@@ -73,3 +73,6 @@ untracked_docs/
 
 # Zed editor settings, which open_dev_env writes for each project
 .zed/
+
+# Not tracked, ignored on 2026-12-17
+/DO_NOT_COMMIT/
