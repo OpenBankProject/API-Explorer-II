@@ -12,6 +12,7 @@ import { describe, expect, it } from 'vitest'
 // vitest.config.js polyfills node built-ins for the browser, which turns `node:fs` into an empty
 // stub, so the real module is taken from the Node runtime (Node 20.16 or newer).
 const { readFileSync, readdirSync, statSync } = (process as any).getBuiltinModule('node:fs')
+const { spawnSync } = (process as any).getBuiltinModule('node:child_process')
 
 // The repository root, which vitest runs in.
 const ROOT = process.cwd()
@@ -189,6 +190,23 @@ describe('OBP-API contract', () => {
     expect(buildsObpPath("import { x } from '@/obp/keys'")).toBe(false)
     expect(buildsObpPath("import { x } from './obp/keys'")).toBe(false)
     expect(buildsObpPath('const obp = new Client()')).toBe(false)
+  })
+
+  it('refuses to write the snapshot outside its folder', () => {
+    // Nothing listens on port 1, so no OBP-API is read whatever the script does.
+    const run = spawnSync(
+      'python3',
+      [
+        `${ROOT}/obp-api-contract/snapshot.py`,
+        '--base',
+        'http://127.0.0.1:1',
+        '--out',
+        `${ROOT}/obp-api-contract/../outside.json`
+      ],
+      { encoding: 'utf8' }
+    )
+    expect(run.stderr).toContain('--out must name a file inside the obp-api-contract folder')
+    expect(run.status).toBe(2)
   })
 
   it('reports a renamed or removed field', () => {
