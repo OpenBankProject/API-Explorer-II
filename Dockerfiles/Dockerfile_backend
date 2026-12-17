@@ -4,8 +4,8 @@ FROM  node:lts-slim as builder
 # Add application sources
 ADD .. /home/node/app/
 WORKDIR /home/node/app
-# Install the dependencies
-RUN npm install
+# Install the dependencies without running any of their own scripts
+RUN npm install --ignore-scripts
 RUN npm run build-server
 
 # Run script uses standard ways to run the application
