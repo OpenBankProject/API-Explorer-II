@@ -938,7 +938,7 @@ template {
 }
 main {
   margin: 25px;
-  color: #fffff;
+  /* text colour comes from the light or dark theme */
   font-family: 'Roboto', sans-serif;
   font-size: 14px;
 }
