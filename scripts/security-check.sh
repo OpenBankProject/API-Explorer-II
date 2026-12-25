@@ -32,7 +32,7 @@ npx --no-install eslint \
   || FAILED=1
 
 echo ""
-if [ "$FAILED" -eq 0 ]; then
+if [[ "$FAILED" -eq 0 ]]; then
   echo "OK  all security checks passed"
 else
   echo "FAIL  one or more security checks reported issues (see output above)"
