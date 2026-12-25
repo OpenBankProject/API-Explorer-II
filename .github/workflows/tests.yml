@@ -16,6 +16,6 @@ jobs:
           node-version: lts/*
           cache: npm
       - name: Install the dependencies from package-lock.json
-        run: npm ci
+        run: npm ci --ignore-scripts # only our own commands run in CI
       - name: Run all the tests, including the OBP-API contract and the v5.1.0 version floor
         run: npx vitest --run
