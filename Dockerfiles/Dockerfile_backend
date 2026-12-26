@@ -20,4 +20,6 @@ COPY --from=builder /home/node/app/dist-server /home/node/app
 RUN mkdir /home/node/node_modules
 COPY --from=builder /home/node/app/node_modules /home/node/node_modules
 WORKDIR /home/node/app
+# Run the server as the image's ordinary node account, not as root
+USER node
 CMD ["node", "server/app.js"]
