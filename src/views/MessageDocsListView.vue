@@ -79,7 +79,7 @@ const messageCount = (connector: string): number =>
         <h2>Connectors</h2>
         <p class="section-hint">Pick a connector to see its message docs.</p>
         <p v-if="connectorList.length === 0" class="empty-message">No message documentation available</p>
-        <div v-else class="connector-grid" @click.capture="ignoreClickAfterSelection">
+        <div v-else class="connector-grid" @click.capture="ignoreClickAfterSelection"> <!-- NOSONAR — only guards the links inside, which work by keyboard -->
           <RouterLink
             v-for="connector in connectorList"
             :key="connector"
@@ -99,7 +99,7 @@ const messageCount = (connector: string): number =>
         <p v-if="jsonSchemaConnectorList.length === 0" class="empty-message">
           No JSON schema message documentation available
         </p>
-        <div v-else class="connector-grid" @click.capture="ignoreClickAfterSelection">
+        <div v-else class="connector-grid" @click.capture="ignoreClickAfterSelection"> <!-- NOSONAR — only guards the links inside, which work by keyboard -->
           <RouterLink
             v-for="connector in jsonSchemaConnectorList"
             :key="connector"
