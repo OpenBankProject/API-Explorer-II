@@ -40,7 +40,7 @@ export function createCachedReachability(
   let lastAt = 0
   return async () => {
     if (lastResult !== null && now() - lastAt < ttlMs) return lastResult
-    if (inFlight) return inFlight
+    if (inFlight) return inFlight // NOSONAR — checks a request is under way, to share it
     inFlight = isObpReachable(client, version())
       .then((result) => {
         lastResult = result

@@ -59,6 +59,11 @@ main {
   text-align: right;
 }
 
+/* the star takes the colour of the text around it until it is picked */
+.favoriteButton {
+  color: inherit;
+}
+
 .activeFavoriteButton,
 .favoriteButton:hover {
   color: var(--obp-favorite);

@@ -110,7 +110,7 @@ const searchEvent = (event: string) => {
 
 <template>
   <el-input v-model="form.search" class="w-50 m-1" placeholder="Search" :prefix-icon="Search" @input="searchEvent" />
-  <div class="tab-items" @click.capture="ignoreClickAfterSelection">
+  <div class="tab-items" @click.capture="ignoreClickAfterSelection"> <!-- NOSONAR — not a button: the links inside work by keyboard -->
     <div class="el-tabs--right">
       <div v-for="value of glossaryKeys" :key="value" class="glossary-router-tab">
         <a class="glossary-router-link" draggable="false" :id="`${value.charAt(0).toLowerCase()}-quick-nav`" v-bind:href="`#${value}`">

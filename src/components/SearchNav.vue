@@ -298,8 +298,7 @@ const searchEvent = (value) => {
           <el-collapse-item v-for="(api, key) of apiCollections" :key="key" :title="api.api_collection_name"
             :name="api.api_collection_name" class="child-collapse">
             <div class="el-tabs--right">
-              <div v-for="(value, key) of apiCollectionsEndpoint[api.api_collection_name]" :key="key" class="api-router-tab"
-                @click="setActive">
+              <div v-for="(value, key) of apiCollectionsEndpoint[api.api_collection_name]" :key="key" class="api-router-tab" @click="setActive"> <!-- NOSONAR — pressing Enter on the link inside also fires this click -->
                 <RouterLink :to="{ name: 'api', params: { version: selectedVersion }, query: { operationid: value, ...resourceDocsFilterQuery(selectedFilter) } }" :id="value" draggable="false"
                   active-class="active-api-router-link" class="api-router-link">{{ operationIdTitle[value] }}</RouterLink>
               </div>
@@ -308,7 +307,7 @@ const searchEvent = (value) => {
         </el-collapse-item>
         <el-collapse-item v-for="key in sortedKeys" :title="tagDisplayName(key, namingBankId())" :key="key" :name="key">
           <div class="el-tabs--right">
-            <div v-for="(value, key) of sortLinks(groups[key])" :key="value" class="api-router-tab" @click="setActive">
+            <div v-for="(value, key) of sortLinks(groups[key])" :key="value" class="api-router-tab" @click="setActive"> <!-- NOSONAR — the link inside works with the keyboard -->
               <RouterLink active-class="active-api-router-link" class="api-router-link" :id="value" draggable="false"
                 :to="{ name: 'api', params: { version: selectedVersion }, query: { operationid: value, ...resourceDocsFilterQuery(selectedFilter) } }">{{ key }}</RouterLink>
             </div>

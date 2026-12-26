@@ -48,4 +48,22 @@ describe('Content.vue', () => {
     await flushPromises()
     expect(obp.createMyAPICollectionEndpoint).toHaveBeenCalledWith('OBPv5.1.0-getBanks')
   })
+
+  // browsers let people reach and press a real button from the keyboard
+  it('shows the favourite star as a named button that says whether it is on', async () => {
+    obp.getCurrentUser.mockResolvedValue({ username: 'alice' })
+    obp.createMyAPICollectionEndpoint.mockResolvedValue({})
+
+    const wrapper = mount(Content, { global: { stubs: { RouterLink: true } } })
+    await flushPromises()
+
+    const star = wrapper.find('.favorite')
+    expect(star.element.tagName).toBe('BUTTON')
+    expect(star.attributes('aria-label')).toBe('Favorite')
+    expect(star.attributes('aria-pressed')).toBe('false')
+
+    await star.trigger('click')
+    await flushPromises()
+    expect(star.attributes('aria-pressed')).toBe('true')
+  })
 })

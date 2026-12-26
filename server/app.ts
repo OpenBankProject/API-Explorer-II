@@ -35,7 +35,7 @@ import express from 'express'
 import type { Application } from 'express'
 import { Container } from 'typedi'
 import path from 'path'
-import { execSync } from 'child_process'
+import { readGitCommit } from './utils/gitCommit.js'
 import { OAuth2ProviderManager } from './services/OAuth2ProviderManager.js'
 import { BerlinGroupSignatureService } from './services/BerlinGroupSignatureService.js'
 import { parseTrustProxy } from './utils/clientIp.js'
@@ -136,12 +136,14 @@ let sessionObject = {
   secret: process.env.VITE_OBP_SERVER_SESSION_PASSWORD,
   resave: false,
   saveUninitialized: false, // Don't save empty sessions (better for authenticated apps)
+  proxy: true, // the proxy in front says whether the browser used HTTPS
   cookie: {
     httpOnly: true,
     // Not sent on cross-site POST/PUT/DELETE, so another site cannot make the browser call the API
     // proxy as the logged-in user. Top-level GET navigations (e.g. the OAuth2 callback) still carry it.
     sameSite: 'lax',
-    secure: false,
+    // HTTPS only when the login came over HTTPS, so plain HTTP works on localhost
+    secure: 'auto' as boolean | 'auto',
     maxAge: sessionMaxAgeSeconds * 1000 // maxAge in milliseconds
   }
 }
@@ -264,7 +266,7 @@ let instance: any
     commitId =
       process.env.GIT_COMMIT && process.env.GIT_COMMIT !== 'unknown'
         ? process.env.GIT_COMMIT
-        : execSync('git rev-parse HEAD', { encoding: 'utf-8' }).trim()
+        : readGitCommit()
     console.log('Current Commit ID:', commitId)
   } catch (error: any) {
     // Log the error but do not terminate the process

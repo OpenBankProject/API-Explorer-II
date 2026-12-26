@@ -4,8 +4,8 @@ FROM  node:lts-slim as builder
 # Add application sources
 ADD .. /home/node/app/
 WORKDIR /home/node/app
-# Install the dependencies
-RUN npm install
+# Install only the versions in package-lock.json, without running their scripts
+RUN npm ci --ignore-scripts
 RUN npm run build-server
 
 # Run script uses standard ways to run the application
@@ -20,4 +20,6 @@ COPY --from=builder /home/node/app/dist-server /home/node/app
 RUN mkdir /home/node/node_modules
 COPY --from=builder /home/node/app/node_modules /home/node/node_modules
 WORKDIR /home/node/app
+# Run the server as the image's ordinary node account, not as root
+USER node
 CMD ["node", "server/app.js"]

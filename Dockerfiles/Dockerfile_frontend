@@ -4,7 +4,8 @@ ADD .. /home/node/app/
 WORKDIR /home/node/app
 # Install the dependencies
 COPY Dockerfiles/frontend_build.env /home/node/app/.env
-RUN npm install
+# Install only the versions in package-lock.json, without their own scripts
+RUN npm ci --ignore-scripts
 RUN npm run build
 
 FROM golang:bookworm as gobuilder

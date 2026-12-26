@@ -40,7 +40,7 @@ jobs:
           docker push docker.io/${{ env.DOCKER_HUB_ORGANIZATION }}/${{ env.DOCKER_HUB_REPOSITORY }}-nginx --all-tags
           echo pushing api-explorer-ii containers done
 
-      - uses: sigstore/cosign-installer@main
+      - uses: sigstore/cosign-installer@faadad0cce49287aee09b3a48701e75088a2c6ad # v4.0.0
       - name: Write signing key to disk (only needed for `cosign sign --key`)
         if: vars.DEPLOY_CONTAINERS == 'true'
         env:

@@ -777,8 +777,10 @@ const onError = (error) => {
     <el-form ref="requestFormRef" :model="requestForm" @submit.prevent>
       <el-form-item prop="url">
         <div class="flex-request-preview-panel">
+          <!-- aria-label gives screen readers a name for the field -->
           <input
             type="text"
+            :aria-label="$t('preview.request_url')"
             v-model="url"
             :set="(requestForm.url = url)"
             id="search-input"
@@ -797,6 +799,7 @@ const onError = (error) => {
     <div class="flex-preview-panel">
       <input
         type="text"
+        aria-label="Request Header"
         v-model="header"
         placeholder="Request Header (Header1:Value1::Header2:Value2)"
       />
@@ -858,8 +861,10 @@ const onError = (error) => {
                   :prop="`bankId${role.role}${idx}`"
                   class="role-bank-id-input"
                 >
+                  <!-- the role's name tells several Bank ID fields apart -->
                   <input
                     type="text"
+                    :aria-label="`Bank ID for ${role.role}`"
                     v-model="roleForm[`bankId${role.role}${idx}`]"
                     placeholder="Bank ID"
                   />
