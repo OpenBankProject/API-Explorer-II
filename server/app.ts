@@ -35,7 +35,7 @@ import express from 'express'
 import type { Application } from 'express'
 import { Container } from 'typedi'
 import path from 'path'
-import { execSync } from 'child_process'
+import { readGitCommit } from './utils/gitCommit.js'
 import { OAuth2ProviderManager } from './services/OAuth2ProviderManager.js'
 import { BerlinGroupSignatureService } from './services/BerlinGroupSignatureService.js'
 import { parseTrustProxy } from './utils/clientIp.js'
@@ -266,7 +266,7 @@ let instance: any
     commitId =
       process.env.GIT_COMMIT && process.env.GIT_COMMIT !== 'unknown'
         ? process.env.GIT_COMMIT
-        : execSync('git rev-parse HEAD', { encoding: 'utf-8' }).trim()
+        : readGitCommit()
     console.log('Current Commit ID:', commitId)
   } catch (error: any) {
     // Log the error but do not terminate the process
