@@ -428,7 +428,8 @@ const isProviderConfigured = (config: { [key: string]: string }): boolean => {
 }
 
 const openDocs = () => {
-  window.open('https://github.com/OpenBankProject/OBP-API/wiki/OAuth2', '_blank')
+  // the new tab gets no handle back to this page
+  window.open('https://github.com/OpenBankProject/OBP-API/wiki/OAuth2', '_blank', 'noopener,noreferrer')
 }
 
 // wait for the load, so that Vue hears of any error it does not handle itself
