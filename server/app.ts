@@ -136,12 +136,14 @@ let sessionObject = {
   secret: process.env.VITE_OBP_SERVER_SESSION_PASSWORD,
   resave: false,
   saveUninitialized: false, // Don't save empty sessions (better for authenticated apps)
+  proxy: true, // the proxy in front says whether the browser used HTTPS
   cookie: {
     httpOnly: true,
     // Not sent on cross-site POST/PUT/DELETE, so another site cannot make the browser call the API
     // proxy as the logged-in user. Top-level GET navigations (e.g. the OAuth2 callback) still carry it.
     sameSite: 'lax',
-    secure: false,
+    // HTTPS only when the login came over HTTPS, so plain HTTP works on localhost
+    secure: 'auto' as boolean | 'auto',
     maxAge: sessionMaxAgeSeconds * 1000 // maxAge in milliseconds
   }
 }
