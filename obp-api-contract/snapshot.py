@@ -39,6 +39,7 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+SNAPSHOT = os.path.join(HERE, "snapshot.json")  # always beside this script, where the contract test reads it
 PLACEHOLDER = re.compile(r"^[A-Z][A-Z0-9_]*$")
 VERSION = re.compile(r"^v\d+\.\d+\.\d+$")
 
@@ -93,14 +94,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True, help="OBP-API base URL")
     ap.add_argument("--fallback", help="OBP-API that still serves the versions --base switched off")
-    ap.add_argument("--out", default=os.path.join(HERE, "snapshot.json"))
     ap.add_argument("--accept-rebind", action="store_true",
                     help="write the snapshot although calls now match a different operation than before")
     args = ap.parse_args()
-    # only write the snapshot inside this folder
-    out = os.path.realpath(args.out)
-    if not out.startswith(os.path.realpath(HERE) + os.sep):
-        ap.error("--out must name a file inside the obp-api-contract folder")
     base = args.base.rstrip("/")
     contract = json.load(open(os.path.join(HERE, "contract.json")))
     calls = contract["calls"]
@@ -162,7 +158,7 @@ def main():
         endpoints.append(entry)
 
     try:
-        with open(out) as f:
+        with open(SNAPSHOT) as f:
             before = {(e["verb"], e["path"]): e for e in json.load(f)["endpoints"]}
     except (OSError, ValueError, KeyError):
         before = {}
@@ -182,7 +178,7 @@ def main():
     for line in rebound:
         print(f"  matches another operation: {line}", file=sys.stderr)
     if rebound and not args.accept_rebind:
-        sys.exit(f"{out} not written: {len(rebound)} call(s) match a different operation than before, "
+        sys.exit(f"{SNAPSHOT} not written: {len(rebound)} call(s) match a different operation than before, "
                  "which usually means their own endpoint is gone. Check each one, then rerun with --accept-rebind.")
 
     snapshot = {
@@ -191,11 +187,11 @@ def main():
         "taken_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "endpoints": endpoints,
     }
-    with open(out, "w") as f:
+    with open(SNAPSHOT, "w") as f:
         json.dump(snapshot, f, indent=1, ensure_ascii=False)
         f.write("\n")
     missing = [e["verb"] + " " + e["path"] for e in endpoints if e.get("missing")]
-    print(f"wrote {out}: {len(endpoints)} calls, {len(missing)} with no endpoint", file=sys.stderr)
+    print(f"wrote {SNAPSHOT}: {len(endpoints)} calls, {len(missing)} with no endpoint", file=sys.stderr)
     for m in missing:
         print(f"  no endpoint: {m}", file=sys.stderr)
 
