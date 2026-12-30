@@ -171,8 +171,8 @@ onMounted(async () => {
           <el-collapse v-else v-model="activeKeys" class="search-nav-collapse">
             <el-collapse-item v-for="key in sortedKeys" :title="key" :key="key" :name="key">
               <div class="el-tabs--right">
-                <div v-for="(value, k) of sortLinks(groups[key])" :key="value" class="api-router-tab" @click="setActive">
-                  <RouterLink active-class="active-api-router-link" class="api-router-link" :id="value" draggable="false"
+                <div v-for="(value, k) of sortLinks(groups[key])" :key="value" class="api-router-tab">
+                  <RouterLink @click="setActive" active-class="active-api-router-link" class="api-router-link" :id="value" draggable="false"
                     :to="{ name: 'collection-api', params: { id: collectionId }, query: { operationid: value } }">{{ k }}</RouterLink>
                 </div>
               </div>

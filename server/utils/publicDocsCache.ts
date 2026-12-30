@@ -129,7 +129,7 @@ export class PublicDocsCache {
       entry = {
         isPublic: true,
         gzipped: await gzipAsync(json),
-        etag: `"${createHash('sha1').update(json).digest('base64url')}"`,
+        etag: `"${createHash('sha256').update(json).digest('base64url')}"`,
         expiresAt: this.now() + PUBLIC_DOCS_TTL_MS
       }
       console.log(`PublicDocsCache: cached ${key} (${json.length} bytes)`)

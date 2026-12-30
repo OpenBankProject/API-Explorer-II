@@ -31,7 +31,7 @@ print_info() {
 }
 
 # Check if we're in the right directory
-if [ ! -f "package.json" ]; then
+if [[ ! -f "package.json" ]]; then
     print_error "package.json not found. Please run this script from the API-Explorer-II directory."
     exit 1
 fi
@@ -41,12 +41,12 @@ echo ""
 
 # Step 1: Clean previous builds
 echo -e "${BLUE}Step 1: Cleaning previous builds${NC}"
-if [ -d "dist" ]; then
+if [[ -d "dist" ]]; then
     rm -rf dist
     print_status "Removed old frontend build (dist/)"
 fi
 
-if [ -d "dist-server" ]; then
+if [[ -d "dist-server" ]]; then
     rm -rf dist-server
     print_status "Removed old backend build (dist-server/)"
 fi
@@ -54,7 +54,7 @@ echo ""
 
 # Step 2: Check environment variables
 echo -e "${BLUE}Step 2: Checking environment configuration${NC}"
-if [ -f ".env" ]; then
+if [[ -f ".env" ]]; then
     print_status "Found .env file"
 else
     print_error ".env file not found"
@@ -74,7 +74,8 @@ echo ""
 # Step 3: Install dependencies
 echo -e "${BLUE}Step 3: Installing dependencies${NC}"
 print_info "Running npm ci (clean install)..."
-npm ci --quiet
+# Install packages without running their own setup commands
+npm ci --quiet --ignore-scripts
 print_status "Dependencies installed"
 echo ""
 
@@ -82,7 +83,7 @@ echo ""
 echo -e "${BLUE}Step 4: Building frontend (Vite)${NC}"
 print_info "Running: npm run build-only"
 npm run build-only
-if [ -d "dist" ]; then
+if [[ -d "dist" ]]; then
     DIST_SIZE=$(du -sh dist | cut -f1)
     print_status "Frontend built successfully (size: $DIST_SIZE)"
 else
@@ -95,7 +96,7 @@ echo ""
 echo -e "${BLUE}Step 5: Building backend (TypeScript ES Modules)${NC}"
 print_info "Running: npm run build-server"
 npm run build-server
-if [ -d "dist-server" ]; then
+if [[ -d "dist-server" ]]; then
     print_status "Backend built successfully"
 else
     print_error "Backend build failed - dist-server/ directory not created"
@@ -103,7 +104,7 @@ else
 fi
 
 # Check if main app file exists
-if [ -f "dist-server/server/app.js" ]; then
+if [[ -f "dist-server/server/app.js" ]]; then
     print_status "Server entry point found: dist-server/server/app.js"
 else
     print_error "Server entry point not found: dist-server/server/app.js"

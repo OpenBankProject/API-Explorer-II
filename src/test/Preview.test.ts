@@ -74,3 +74,22 @@ describe('Preview.vue - resolvedRequestUrl', () => {
     expect(wrapper.vm.resolvedRequestUrl).toBe('')
   })
 })
+
+describe('Preview.vue - field names for screen readers', () => {
+  it('gives every text field a name', async () => {
+    const wrapper = mountPreview()
+    wrapper.vm.requiredRoles = [
+      { role: 'CanCreateAccount', requires_bank_id: true },
+      { role: 'CanCreateBranch', requires_bank_id: true }
+    ]
+    await wrapper.vm.$nextTick()
+
+    const names = wrapper.findAll('input[type="text"]').map((field) => field.attributes('aria-label'))
+    expect(names).toEqual([
+      'preview.request_url',
+      'Request Header',
+      'Bank ID for CanCreateAccount',
+      'Bank ID for CanCreateBranch'
+    ])
+  })
+})

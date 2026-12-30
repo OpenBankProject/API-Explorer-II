@@ -76,3 +76,6 @@ untracked_docs/
 
 # Not tracked, ignored on 2026-12-17
 /DO_NOT_COMMIT/
+
+# Not tracked, ignored on 2026-12-21
+/obp-api-contract/__pycache__/

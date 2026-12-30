@@ -243,7 +243,7 @@ const testEndpoint = (url: string) => {
 }
 
 onMounted(() => {
-  fetchDebugInfo()
+  void fetchDebugInfo()  // it shows its own errors on the page
 })
 </script>
 

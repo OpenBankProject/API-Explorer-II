@@ -21,7 +21,7 @@ async function globalSetup(config: FullConfig) {
 
   // Start the Express backend server
   console.log('Starting Express server...');
-  expressServer = spawn('ts-node', ['server/app.ts'], {
+  expressServer = spawn('ts-node', ['server/app.ts'], { // NOSONAR — a test run on the developer's own machine, with their own PATH
     stdio: 'pipe',
     env: { ...process.env, PORT: EXPRESS_PORT.toString() }
   });

@@ -1,4 +1,4 @@
-package-lock.json
+# package-lock.json is not listed: the backend image installs with npm ci, which needs it.
 yarn.lock
 dist
 server-dist

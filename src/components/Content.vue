@@ -345,7 +345,14 @@ onBeforeRouteUpdate(async (to) => {
               <span>{{ summary }}</span>
             </el-col>
             <el-col :span="2">
-              <span :class="favoriteButtonStyle" @click="createDeleteFavorite()">★</span>
+              <!-- a real button, so it works from the keyboard and with screen readers -->
+              <button
+                type="button"
+                :class="favoriteButtonStyle"
+                aria-label="Favorite"
+                :aria-pressed="favoriteButtonStyle.includes('activeFavoriteButton')"
+                @click="createDeleteFavorite()"
+              >★</button>
               <!--<el-button text>★</el-button>-->
             </el-col>
           </el-row>
@@ -593,7 +600,13 @@ div {
   white-space: nowrap;
 }
 
+/* show only the star, without the browser's button box */
 .favorite {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 28px;
   cursor: pointer;
   line-height: 1;
 }</style>
